@@ -1,12 +1,13 @@
 from flask import Flask, request, render_template
-import pickle
+import numpy as np
 import pandas as pd
 from difflib import get_close_matches
 
 app = Flask(__name__)
 
-new_df = pickle.load(open('movie_list.pkl', 'rb'))
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+# Load data from stable formats (CSV and NPY)
+new_df = pd.read_csv('movie_list.csv')
+similarity = np.load('similarity.npy')
 
 def recommend(movie):
     movie = movie.lower()
